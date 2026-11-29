@@ -1,98 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Dark product theme built on the Nigehbaan console palette: a near-black canvas, hairline
+ * borders, the logo's cyan → indigo gradient as the only colour accent, and the console's
+ * severity tones for status.
+ */
 @layer base {
   :root {
-    /*
-     * Design system: warm espresso/amber palette, July 2026.
-     * Derived from branding/design-system.
-     */
-    --background: 32 39% 94%;
-    --foreground: 240 6% 10%;
+    color-scheme: dark;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 6% 10%;
+    --page: #0a0c10;
+    --soft: #0f1218;
+    --surface: #12151c;
+    --surface-2: #171b23;
+    --surface-3: #1f242e;
+    --line: rgba(255, 255, 255, 0.13);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --hover-wash: rgba(255, 255, 255, 0.05);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 6% 10%;
+    --text: #ffffff;
+    --text-body: #eceff4;
+    --text-secondary: #d0d6df;
+    --text-muted: #b2bac6;
 
-    --primary: 23 67% 55%;          /* Amber #D97A3D */
-    --primary-foreground: 0 0% 100%;
+    --accent: #3987e5;
+    --link: #a8cbff;
+    --cyan: #22d3ee;
+    --brand-gradient: linear-gradient(90deg, #22d3ee, #818cf8);
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
+    --tone-good: #22c55e;
+    --tone-good-ink: #4ade80;
+    --tone-warning: #f5b014;
+    --tone-warning-ink: #fbbf24;
+    --tone-serious: #f07a45;
+    --tone-serious-ink: #fb9a6c;
+    --tone-critical: #e5484d;
+    --tone-critical-ink: #ff7b7f;
+    --tone-neutral: #7c8493;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.9);
 
-    --accent: 23 67% 55%;           /* Amber #D97A3D */
-    --accent-foreground: 0 0% 100%;
-    --accent-hover: 24 69% 39%;     /* Burnt Orange #A8551F */
+    --font: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 23 67% 55%;
-
-    --radius: 1rem;
-
-    /* Custom tokens */
-    --bg-dark: 20 32% 13%;          /* Espresso #2B1D16 */
-    --bg-void: 30 44% 6%;           /* Deep Coffee #171009 */
-    --bg-light: 32 39% 94%;         /* Ivory #F5EFE8 */
-    --text-light: 240 5% 96%;
-    --text-dark: 240 6% 10%;
-    --text-muted-dark: 240 4% 46%;
-    --border-dark: 30 15% 42%;      /* warm border, replaces navy-tinted #27272A */
-    --border-light: 35 39% 85%;     /* warm border → #E8DCCB */
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 225 22% 3%;
+    --foreground: 220 14% 96%;
+    --border: 225 10% 14%;
+    --ring: 213 77% 56%;
+    --radius: 14px;
   }
 
-  .dark {
-    --background: 240 6% 4%;
-    --foreground: 240 5% 96%;
-    --card: 240 6% 7%;
-    --card-foreground: 240 5% 96%;
-    --popover: 240 6% 7%;
-    --popover-foreground: 240 5% 96%;
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 16%;
-    --secondary-foreground: 240 5% 96%;
-    --muted: 240 4% 16%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 239 84% 67%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 240 4% 16%;
-    --input: 240 4% 16%;
-    --ring: 239 84% 67%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
@@ -102,11 +65,670 @@
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: var(--page);
+    color: var(--text-body);
+    font: 16px/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font);
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(129, 140, 248, 0.35);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Pill buttons: solid white primary, hairline ghost secondary. */
+  /* Buttons use the console's blue accent: solid primary, blue-tinted ghost secondary. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid rgba(125, 180, 240, 0.35);
+    border-radius: 999px;
+    background: rgba(57, 135, 229, 0.1);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn:hover {
+    background: rgba(57, 135, 229, 0.2);
+    border-color: rgba(125, 180, 240, 0.6);
+  }
+  .btn-primary {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, #4a95ee, #2f74d0);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 28px -8px rgba(57, 135, 229, 0.8);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #5aa2f5, #3a7fdb);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 36px -8px rgba(57, 135, 229, 0.95);
+    transform: translateY(-1px);
+  }
+  .btn-sm {
+    height: 34px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 10px 1px 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    line-height: 22px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #ffffff;
+    background: color-mix(in srgb, var(--tone) 22%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 50%, transparent);
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--tone);
+  }
+  .tone-good {
+    --tone: var(--tone-good);
+  }
+  .tone-warning {
+    --tone: var(--tone-warning);
+  }
+  .tone-serious {
+    --tone: var(--tone-serious);
+  }
+  .tone-critical {
+    --tone: var(--tone-critical);
+  }
+  .tone-neutral {
+    --tone: var(--tone-neutral);
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #171c26, #12161e);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .note {
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    background: color-mix(in srgb, var(--tone) 9%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 22%, transparent);
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-feature-settings: normal;
+    letter-spacing: -0.01em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Display headings: white fading to a softer grey, as on current product sites. */
+  /* Display headings and section labels are solid colours: full contrast, no gradient fill. */
+  .text-display {
+    color: #ffffff;
+  }
+  .text-brand {
+    color: #7aeefe;
+  }
+
+  .grid-lines {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 30%, transparent 80%);
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+
+  /* Edges fade out (marquee, visual wells). */
+  .fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .fade-b {
+    mask-image: linear-gradient(180deg, #000 60%, transparent);
+  }
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────────── */
+
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.radar-sweep {
+  animation: spin 4s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.beam-pulse {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.18 1.2;
+  stroke-dashoffset: 0.18;
+  animation: beam 3.2s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+@keyframes beam {
+  from {
+    stroke-dashoffset: 0.18;
+  }
+  to {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+.route-step {
+  animation: route 4.5s ease-in-out infinite;
+}
+@keyframes route {
+  0%,
+  8% {
+    opacity: 0.35;
+    background-color: transparent;
+  }
+  14%,
+  40% {
+    opacity: 1;
+    background-color: rgba(34, 197, 94, 0.08);
+  }
+  55%,
+  100% {
+    opacity: 0.35;
+    background-color: transparent;
+  }
+}
+
+.blip {
+  animation: blip 4s ease-out infinite;
+}
+@keyframes blip {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0;
+  }
+}
+
+.circuit .trace {
+  fill: none;
+  stroke-opacity: calc(0.45 + 0.55 * var(--hot, 0));
+  stroke-width: calc(1.2px + 1.1px * var(--hot, 0));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.circuit .node {
+  fill-opacity: calc(0.4 + 0.6 * var(--hot, 0));
+}
+.circuit .pulse {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-opacity: 0.85;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.15 1.15;
+  stroke-dashoffset: 0.15;
+  animation: circuit-pulse 5.5s linear infinite;
+}
+@keyframes circuit-pulse {
+  from {
+    stroke-dashoffset: 0.15;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tone, var(--tone-good));
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .radar-sweep,
+  .route-step,
+  .blip,
+  .live-dot::after {
+    animation: none;
+  }
+  .circuit .pulse,
+  .beam-pulse {
+    animation: none;
+    opacity: 0;
+  }
+  .blip {
+    opacity: 1;
+  }
+  .route-step {
+    opacity: 1;
+  }
+}
+
+
+/* ── Animated shield (ShieldMonitor.tsx) ──────────────────────────────────── */
+.shield-trace {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 0.92;
+  animation: shield-trace 5.5s linear infinite;
+}
+.shield-trace-reverse .shield-trace {
+  animation-direction: reverse;
+  animation-duration: 7s;
+}
+.shield-outline {
+  fill: none;
+  stroke-width: 3;
+  filter: blur(2px);
+  animation: outline-breathe 3.6s ease-in-out infinite;
+}
+@keyframes outline-breathe {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+.shield-trace-glow {
+  stroke-width: 16;
+  opacity: 0.9;
+  filter: blur(6px);
+}
+.shield-trace-core {
+  stroke-width: 4;
+  stroke-dasharray: 0.05 0.95;
+  stroke-dashoffset: -0.015;
+  filter: drop-shadow(0 0 4px #a5f3fc);
+}
+@keyframes shield-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.shield-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shield-ping 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes shield-ping {
+  from {
+    transform: scale(0.15);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+.float {
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shield-trace,
+  .shield-ping,
+  .shield-outline,
+  .twinkle,
+  .breathe,
+  .float {
+    animation: none;
+  }
+  .shield-trace,
+  .shield-ping {
+    opacity: 0;
+  }
+}
+
+/* Data travelling up an architecture link. */
+.flow-dot {
+  position: absolute;
+  left: -2px;
+  bottom: -6px;
+  width: 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: #cffafe;
+  box-shadow: 0 0 8px #22d3ee, 0 0 2px #fff;
+  animation: flow-up 1.6s linear infinite;
+}
+@keyframes flow-up {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ── Capability visuals ─────────────────────────────────────────────────────── */
+/* Boundary: a packet heads for the edge, is stopped at the ring, and fades. */
+.escape {
+  animation: escape 4.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes escape {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-52px);
+    opacity: 1;
+  }
+  38%,
+  100% {
+    transform: translateY(-52px);
+    opacity: 0;
+  }
+}
+.blocked {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: blocked 4.2s ease-out infinite;
+}
+@keyframes blocked {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  32% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  52%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+.orbit {
+  transform-box: view-box;
+  animation: spin 10s linear infinite;
+}
+.orbit-reverse {
+  transform-box: view-box;
+  animation: spin 14s linear infinite reverse;
+}
+
+/* Alert routes: a light travels each route in turn; the destination lights on arrival. */
+.route-light {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 0.22 1.3;
+  stroke-dashoffset: 0.22;
+  animation: route-light 4.5s ease-in-out infinite;
+}
+@keyframes route-light {
+  0% {
+    stroke-dashoffset: 0.22;
+    opacity: 1;
+  }
+  16% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  17%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+.route-dest {
+  animation: route-dest 4.5s ease-out infinite;
+}
+@keyframes route-dest {
+  0%,
+  14% {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+  18%,
+  60% {
+    border-color: rgba(74, 222, 128, 0.55);
+    background-color: rgba(34, 197, 94, 0.12);
+  }
+  75%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
+.route-check {
+  animation: route-check 4.5s ease-out infinite;
+}
+@keyframes route-check {
+  0%,
+  14% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  20%,
+  60% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escape,
+  .blocked,
+  .orbit,
+  .orbit-reverse,
+  .route-light {
+    animation: none;
+    opacity: 0;
+  }
+  .orbit,
+  .orbit-reverse {
+    opacity: 1;
+  }
+  .route-dest,
+  .route-check {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* "the Audit." in the hero: the brand gradient flowing slowly through the words. */
+.text-gradient-flow {
+  background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 25%, #818cf8 50%, #a78bfa 62%, #22d3ee 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-flow 6s linear infinite;
+}
+@keyframes gradient-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: -200% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-gradient-flow {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .text-gradient-flow,
+  .text-display,
+  .text-brand {
+    color: CanvasText;
+    background: none;
   }
 }

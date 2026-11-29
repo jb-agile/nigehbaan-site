@@ -3,7 +3,7 @@ import jbLogo from "@/assets/brand/jb-agile-lockup-transparent-warm.png";
 import logo from "@/assets/brand/nigehbaan-logo.png";
 
 const CONTACT_URL = "https://jb-agiledev.com/contact";
-const EMAIL = "jawad@jb-agiledev.com";
+const EMAIL = "info@jb-agiledev.com";
 
 const sections = [
   ["Regulation", "/#regulation"],

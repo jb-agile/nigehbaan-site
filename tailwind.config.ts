@@ -1,102 +1,67 @@
 import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
+// Colours resolve to the console tokens in src/index.css.
 export default {
-  darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
+  content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
-        "2xl": "1400px",
+        "2xl": "1280px",
       },
     },
     extend: {
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-        body: ['"Inter"', 'sans-serif'],
-        urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+        sans: ["var(--font)"],
+        heading: ["var(--font)"],
+        body: ["var(--font)"],
+        mono: ["var(--mono)"],
+        urdu: ['"Noto Nastaliq Urdu"', "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-          hover: "hsl(var(--accent-hover))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+        page: "var(--page)",
+        soft: "var(--soft)",
         surface: {
-          dark: "hsl(var(--bg-dark))",
-          light: "hsl(var(--bg-light))",
+          DEFAULT: "var(--surface)",
+          2: "var(--surface-2)",
+          3: "var(--surface-3)",
         },
-        "text-light": "hsl(var(--text-light))",
-        "text-dark": "hsl(var(--text-dark))",
-        "text-muted-dark": "hsl(var(--text-muted-dark))",
-        "border-dark": "hsl(var(--border-dark))",
-        "border-light": "hsl(var(--border-light))",
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+        line: {
+          DEFAULT: "var(--line)",
+          strong: "var(--line-strong)",
+        },
+        ink: {
+          DEFAULT: "var(--text)",
+          body: "var(--text-body)",
+          secondary: "var(--text-secondary)",
+          muted: "var(--text-muted)",
+        },
+        accent: "var(--accent)",
+        link: "var(--link)",
+        cyan: "var(--cyan)",
+        indigo: "#6366f1",
+        tone: {
+          good: "var(--tone-good)",
+          "good-ink": "var(--tone-good-ink)",
+          "warning-ink": "var(--tone-warning-ink)",
+          "serious-ink": "var(--tone-serious-ink)",
+          warning: "var(--tone-warning)",
+          serious: "var(--tone-serious)",
+          critical: "var(--tone-critical)",
+          "critical-ink": "var(--tone-critical-ink)",
+          low: "var(--tone-low)",
         },
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        "bounce-slow": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(8px)" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        "bounce-slow": "bounce-slow 2s ease-in-out infinite",
+        md: "8px",
+        sm: "6px",
       },
     },
   },

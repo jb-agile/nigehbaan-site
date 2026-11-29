@@ -1215,12 +1215,6 @@ const NigehbaanSystems = () => (
           <a href={CONTACT_URL} className="btn btn-primary mt-8 h-11 px-7">
             Request a briefing
           </a>
-          <p className="mt-4 text-[14px] text-ink-secondary">
-            or email{" "}
-            <a href="mailto:jawad@jb-agiledev.com" className="font-medium text-link underline-offset-4 hover:underline">
-              jawad@jb-agiledev.com
-            </a>
-          </p>
         </Reveal>
       </div>
     </section>

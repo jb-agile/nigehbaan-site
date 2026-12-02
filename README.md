@@ -8,6 +8,6 @@ Run locally:
     npm run dev      # http://localhost:8080
     npm run build    # output in dist/
 
-Deploys via the Vercel project `nigehbaansystems`. `vercel.json` rewrites every path to `index.html` for the single-page router.
+Deploys via the Vercel project `nigehbaansystems`. `vercel.json` rewrites every path to `index.html` for the single-page router. It also redirects mail.nigehbaansystems.com to the team's webmail.
 
 Contact and privacy links point to https://jb-agiledev.com.

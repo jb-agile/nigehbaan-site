@@ -230,17 +230,17 @@ const Hero = () => {
             {...enter(0.06)}
             className="text-display pb-1 text-[46px] font-semibold leading-[1.02] tracking-[-0.05em] sm:text-[60px] lg:text-[56px] xl:text-[64px]"
           >
-            Proof Before <br className="lg:hidden" />
-            <span className="text-gradient-flow">the Audit.</span>
+            The guardian of <br />
+            <span className="text-gradient-flow">your business.</span>
           </motion.h1>
           <motion.p {...enter(0.14)} className="mt-5 text-[20px] font-medium tracking-[-0.015em] text-ink sm:text-[23px]">
-            Audit evidence for security monitoring duties
+            People, systems and AI
           </motion.p>
           <motion.p {...enter(0.2)} className="mt-3 max-w-[760px] text-pretty text-[17px] leading-[1.75] text-ink-body sm:text-[18px]">
-            Your regulator expects a SIEM, retained logs and proof that monitoring works. We turn the
-            logs you already collect into evidence your auditor can read: which controls are
-            evidenced, how many months of logs you hold, and which sources have gone silent. It runs
-            inside your boundary and never calls home.
+            Nigehbaan keeps a trusted record of what happens across your people, systems and AI
+            tools, finds what matters and turns it into evidence your regulator can read: which
+            controls are evidenced, how many months of logs you hold, and which sources have gone
+            silent. It runs inside your boundary and never calls home, and so will its AI analyst.
           </motion.p>
           <motion.div {...enter(0.28)} className="mt-7 flex flex-wrap gap-3">
             <a href={CONTACT_URL} className="btn btn-primary h-11 px-6">
@@ -950,8 +950,9 @@ const Bento = () => (
           when it was escalated.
         </p>
         <p className="text-[14.5px] leading-[1.65] text-ink-secondary">
-          Optional AI triage on your own hardware: each alert labelled real, noise or escalate. The
-          analyst decides.
+          A local AI analyst on your own hardware: it explains each alert, answers questions in plain
+          language, drafts detection rules from a sentence and shows which AI tools and agents are in
+          use. Your team approves every action, and every AI action is logged.
         </p>
       </div>
     </Reveal>

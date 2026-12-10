@@ -952,7 +952,7 @@ const Bento = () => (
         <p className="text-[14.5px] leading-[1.65] text-ink-secondary">
           A local AI analyst on your own hardware: it explains each alert, answers questions in plain
           language, drafts detection rules from a sentence and shows which AI tools and agents are in
-          use. Your team approves every action, and every AI action is logged.
+          use. You set what it may do on its own, and every AI action is logged.
         </p>
       </div>
     </Reveal>

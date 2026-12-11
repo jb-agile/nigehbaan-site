@@ -236,11 +236,15 @@ const Hero = () => {
           <motion.p {...enter(0.14)} className="mt-5 text-[20px] font-medium tracking-[-0.015em] text-ink sm:text-[23px]">
             People, systems and AI
           </motion.p>
+          <motion.p {...enter(0.17)} className="mt-3 max-w-[760px] text-pretty text-[18px] font-medium leading-[1.5] tracking-[-0.01em] text-cyan sm:text-[20px]">
+            Proof your security controls work, produced by an AI analyst inside your walls.
+          </motion.p>
           <motion.p {...enter(0.2)} className="mt-3 max-w-[760px] text-pretty text-[17px] leading-[1.75] text-ink-body sm:text-[18px]">
-            Nigehbaan keeps a trusted record of what happens across your people, systems and AI
-            tools, finds what matters and turns it into evidence your regulator can read: which
-            controls are evidenced, how many months of logs you hold, and which sources have gone
-            silent. It runs inside your boundary and never calls home, and so will its AI analyst.
+            Policy on paper. Practice in your logs. Proof inside your walls. Nigehbaan watches what
+            your people, systems and AI tools actually do and turns it into evidence your regulator
+            can read: which controls are evidenced, how many months of logs you hold, and which
+            sources have gone silent. It runs in your data centre or your national partner's and
+            never calls home. Its local AI analyst is in development.
           </motion.p>
           <motion.div {...enter(0.28)} className="mt-7 flex flex-wrap gap-3">
             <a href={CONTACT_URL} className="btn btn-primary h-11 px-6">

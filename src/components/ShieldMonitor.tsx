@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import art from "@/assets/brand/monitoring.webp";
 
 // The hero's live monitor, one instrument in one card. The Nigehbaan shield's radar sweeps;
 // each finding sits at a fixed bearing and range, and when the sweep's leading edge crosses it:
@@ -34,10 +33,10 @@ const FINDINGS: Finding[] = [
 ];
 
 const SEV: Record<Sev, { tone: string; color: string }> = {
-  Critical: { tone: "tone-critical", color: "#ff5c61" },
-  High: { tone: "tone-serious", color: "#ff8a50" },
-  Medium: { tone: "tone-warning", color: "#fbbf24" },
-  Gap: { tone: "tone-critical", color: "#ff5c61" },
+  Critical: { tone: "tone-critical", color: "#c8373d" },
+  High: { tone: "tone-serious", color: "#d0662e" },
+  Medium: { tone: "tone-warning", color: "#9a6a00" },
+  Gap: { tone: "tone-critical", color: "#c8373d" },
 };
 
 const point = (f: Finding): [number, number] => {
@@ -65,7 +64,7 @@ const seed: Entry[] = [FINDINGS[5], FINDINGS[4], FINDINGS[3], FINDINGS[2]].map((
 const Trace = ({ delay, grad, inner = false }: { delay: string; grad: string; inner?: boolean }) => (
   <g transform={inner ? INNER : undefined} className={inner ? "shield-trace-reverse" : undefined}>
     <path className="shield-trace shield-trace-glow" style={{ animationDelay: delay }} d={BORDER} pathLength={1} stroke={`url(#${grad})`} />
-    <path className="shield-trace shield-trace-core" style={{ animationDelay: delay }} d={BORDER} pathLength={1} stroke="#ffffff" />
+    <path className="shield-trace shield-trace-core" style={{ animationDelay: delay }} d={BORDER} pathLength={1} stroke="#f3d9a4" />
   </g>
 );
 
@@ -150,28 +149,44 @@ const ShieldMonitor = () => {
     <div>
       <div
         ref={card}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.16] bg-[linear-gradient(180deg,#121722,#0d1118)] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_40px_90px_-40px_rgba(0,0,0,0.95),0_0_60px_-20px_rgba(57,135,229,0.35)]"
+        className="relative overflow-hidden rounded-3xl border border-fg/[0.16] bg-[linear-gradient(180deg,#fbf7ef,#efe6d4)] shadow-[inset_0_1px_0_rgba(13,51,38,0.08),0_40px_90px_-40px_rgba(70,52,22,0.28),0_0_60px_-20px_rgba(13,92,67,0.35)]"
       >
         {/* Radar */}
         <div className="relative mx-auto mt-2 aspect-square w-full max-w-[250px] py-1">
           <div
             aria-hidden="true"
-            className="breathe absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.4),rgba(34,211,238,0.1)_45%,transparent_70%)] blur-2xl"
+            className="breathe absolute inset-[14%] rounded-full bg-[radial-gradient(circle,rgba(176,138,78,0.3),rgba(13,92,67,0.08)_45%,transparent_70%)] blur-2xl"
           />
-          <img
-            src={art}
-            alt="The Nigehbaan shield, its radar sweeping the network for findings."
-            width={840}
-            height={840}
-            className="relative h-full w-full select-none object-contain mix-blend-screen [mask-image:radial-gradient(circle,#000_58%,transparent_72%)]"
-            draggable={false}
-          />
+          <svg
+            role="img"
+            aria-label="The Nigehbaan shield, its radar sweeping the network for findings."
+            viewBox="0 0 1024 1024"
+            className="relative h-full w-full"
+          >
+            <path d={BORDER} fill="#0d3326" />
+            <path d={BORDER} transform={INNER} fill="none" stroke="#b08a4e" strokeOpacity="0.55" strokeWidth="6" />
+            {[86, 172, 258].map((r) => (
+              <circle key={r} cx={RADAR.cx} cy={RADAR.cy} r={r} fill="none" stroke="#f3ecdf" strokeOpacity="0.14" strokeWidth="3" />
+            ))}
+            <g fill="none" stroke="#e6c98d" strokeOpacity="0.35" strokeWidth="4">
+              <rect x={RADAR.cx - 70} y={RADAR.cy - 70} width="140" height="140" />
+              <rect x={RADAR.cx - 70} y={RADAR.cy - 70} width="140" height="140" transform={`rotate(45 ${RADAR.cx} ${RADAR.cy})`} />
+            </g>
+            <path
+              d="M452 590 V450 L572 590 V450"
+              fill="none"
+              stroke="#e6c98d"
+              strokeWidth="30"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <svg aria-hidden="true" viewBox="0 0 1024 1024" className="absolute inset-0 h-full w-full">
             <defs>
               <linearGradient id={id("trace")} x1="160" y1="90" x2="860" y2="940" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stopColor="#a5f3fc" />
-                <stop offset="0.5" stopColor="#22d3ee" />
-                <stop offset="1" stopColor="#a78bfa" />
+                <stop offset="0" stopColor="#5c9c82" />
+                <stop offset="0.5" stopColor="#0d5c43" />
+                <stop offset="1" stopColor="#b08a4e" />
               </linearGradient>
               <clipPath id={id("radar")}>
                 <circle cx={RADAR.cx} cy={RADAR.cy} r={RADAR.r} />
@@ -182,7 +197,7 @@ const ShieldMonitor = () => {
               <foreignObject x={RADAR.cx - RADAR.r} y={RADAR.cy - RADAR.r} width={RADAR.r * 2} height={RADAR.r * 2}>
                 <div
                   ref={sweep}
-                  className="h-full w-full rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(34,211,238,0.06)_20deg,rgba(103,232,249,0.32)_84deg,rgba(207,250,254,0.8)_90deg,transparent_90.5deg)]"
+                  className="h-full w-full rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(230,201,141,0.04)_20deg,rgba(230,201,141,0.28)_84deg,rgba(243,220,170,0.75)_90deg,transparent_90.5deg)]"
                 />
               </foreignObject>
             </g>
@@ -228,8 +243,8 @@ const ShieldMonitor = () => {
         </div>
 
         {/* Findings log */}
-        <div className="border-t border-white/[0.12]">
-          <ul ref={log} className="relative divide-y divide-white/[0.08] overflow-hidden" style={{ height: ROW * VISIBLE }} aria-live="off">
+        <div className="border-t border-fg/[0.12]">
+          <ul ref={log} className="relative divide-y divide-fg/[0.08] overflow-hidden" style={{ height: ROW * VISIBLE }} aria-live="off">
             <AnimatePresence initial={false} mode="popLayout">
               {feed.map(({ key, f, time, fresh }) => (
                 <motion.li
@@ -253,7 +268,7 @@ const ShieldMonitor = () => {
                       {time} · {f.ref ? `${f.ref} · ` : ""}
                       {f.host}
                     </p>
-                    <p className="truncate text-[12px] text-[#a8cbff]">→ {f.ctl}</p>
+                    <p className="truncate text-[12px] text-[#0d5c43]">→ {f.ctl}</p>
                   </div>
                   <span className={`badge ${SEV[f.sev].tone} shrink-0`}>{f.sev}</span>
                 </motion.li>
@@ -318,7 +333,7 @@ const ShieldMonitor = () => {
             <motion.span
               key={`tag-${beam.key}`}
               aria-hidden="true"
-              className="mono pointer-events-none absolute flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.1] bg-[rgba(12,15,22,0.72)] px-2 py-[3px] text-[10.5px] text-ink-body shadow-[0_6px_18px_-6px_rgba(0,0,0,0.8)] backdrop-blur-md"
+              className="mono pointer-events-none absolute flex items-center gap-1.5 whitespace-nowrap rounded-full border border-fg/[0.1] bg-[rgba(251,247,239,0.85)] px-2 py-[3px] text-[10.5px] text-ink-body shadow-[0_6px_18px_-6px_rgba(70,52,22,0.25)] backdrop-blur-md"
               style={{
                 left: beam.tag.flip ? beam.tag.x - 12 : beam.tag.x + 12,
                 top: beam.tag.y - 24,

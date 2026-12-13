@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/brand/nigehbaan-logo.png";
+import logo from "@/assets/brand/nigehbaan-mark.svg";
 
 const CONTACT_URL = "https://jb-agiledev.com/contact";
 
@@ -62,7 +62,7 @@ const Navbar = () => {
         aria-label="Main"
         className={`relative mx-auto max-w-[1080px] overflow-hidden rounded-full border transition-all duration-300 ${
           scrolled || mobileOpen
-            ? "border-white/[0.09] bg-[rgba(10,12,17,0.72)] shadow-[0_10px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            ? "border-fg/[0.09] bg-[rgba(251,247,239,0.85)] shadow-[0_10px_40px_-16px_rgba(70,52,22,0.35)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
         } ${mobileOpen ? "rounded-[26px]" : ""}`}
       >
@@ -87,7 +87,7 @@ const Navbar = () => {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]"
+                        className="absolute inset-0 -z-10 rounded-full bg-fg/[0.07]"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -104,7 +104,7 @@ const Navbar = () => {
             </a>
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-full text-ink-secondary hover:bg-white/[0.06] hover:text-ink md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full text-ink-secondary hover:bg-fg/[0.06] hover:text-ink md:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
@@ -123,14 +123,14 @@ const Navbar = () => {
               transition={{ duration: 0.25, ease: [0.2, 0.7, 0.2, 1] }}
               className="md:hidden"
             >
-              <ul className="border-t border-white/[0.08] px-3 pb-4 pt-2">
+              <ul className="border-t border-fg/[0.08] px-3 pb-4 pt-2">
                 {navLinks.map((link) => (
                   <li key={link.id}>
                     <a
                       href={`/#${link.id}`}
                       onClick={() => setMobileOpen(false)}
                       className={`block rounded-xl px-3 py-3 text-[15px] ${
-                        active === link.id ? "bg-white/[0.06] text-ink" : "text-ink-secondary hover:text-ink"
+                        active === link.id ? "bg-fg/[0.06] text-ink" : "text-ink-secondary hover:text-ink"
                       }`}
                     >
                       {link.label}

@@ -43,7 +43,7 @@ export const TiltCard = ({
   children,
   className = "",
   max = 7,
-  glow = "rgba(57,135,229,0.16)",
+  glow = "rgba(13,92,67,0.16)",
 }: {
   children: ReactNode;
   className?: string;
@@ -115,8 +115,8 @@ export const SpotlightCard = ({
   const y = useMotionValue(-400);
   const rx = useSpring(0, { stiffness: 160, damping: 20 });
   const ry = useSpring(0, { stiffness: 160, damping: 20 });
-  const ring = useMotionTemplate`radial-gradient(360px circle at ${x}px ${y}px, rgba(129,140,248,0.75), rgba(34,211,238,0.35) 35%, transparent 70%)`;
-  const fill = useMotionTemplate`radial-gradient(480px circle at ${x}px ${y}px, rgba(129,140,248,0.08), transparent 65%)`;
+  const ring = useMotionTemplate`radial-gradient(360px circle at ${x}px ${y}px, rgba(176,138,78,0.75), rgba(13,92,67,0.35) 35%, transparent 70%)`;
+  const fill = useMotionTemplate`radial-gradient(480px circle at ${x}px ${y}px, rgba(176,138,78,0.08), transparent 65%)`;
 
   const onMove = (e: React.PointerEvent) => {
     if (reduce || e.pointerType !== "mouse" || !ref.current) return;

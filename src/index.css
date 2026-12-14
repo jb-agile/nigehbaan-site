@@ -4,56 +4,87 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Dark product theme built on the Nigehbaan console palette: a near-black canvas, hairline
- * borders, the logo's cyan → indigo gradient as the only colour accent, and the console's
- * severity tones for status.
- */
 @layer base {
-  :root {
-    color-scheme: dark;
+  /*
+ * Gulf-rooted guardian: warm sand ground, deep green ink and accent, a brass-gold support colour,
+ * Readex Pro (drawn for Arabic and Latin together), and a quiet eight-point star pattern.
+ * .theme-deep flips a band to deep green with sand text.
+ */
+:root {
+    color-scheme: light;
 
-    --page: #0a0c10;
-    --soft: #0f1218;
-    --surface: #12151c;
-    --surface-2: #171b23;
-    --surface-3: #1f242e;
-    --line: rgba(255, 255, 255, 0.13);
-    --line-strong: rgba(255, 255, 255, 0.22);
-    --hover-wash: rgba(255, 255, 255, 0.05);
+    --page: #f3ecdf;
+    --soft: #ece3d1;
+    --surface: #fbf7ef;
+    --surface-2: #f6efe2;
+    --surface-3: #ede4d2;
+    --line: rgba(13, 51, 38, 0.14);
+    --line-strong: rgba(13, 51, 38, 0.26);
+    --hover-wash: rgba(13, 51, 38, 0.05);
+    --fg-rgb: 13 51 38;
 
-    --text: #ffffff;
-    --text-body: #eceff4;
-    --text-secondary: #d0d6df;
-    --text-muted: #b2bac6;
+    --text: #0d3326;
+    --text-body: #2c4238;
+    --text-secondary: #3d5248;
+    --text-muted: #5d6c63;
 
-    --accent: #3987e5;
-    --link: #a8cbff;
-    --cyan: #22d3ee;
-    --brand-gradient: linear-gradient(90deg, #22d3ee, #818cf8);
+    --accent: #0d5c43;
+    --link: #0d5c43;
+    --cyan: #0d5c43;
+    --gold: #b08a4e;
+    --gold-ink: #7d5f2e;
+    --brand-gradient: linear-gradient(90deg, #0d5c43, #b08a4e);
+    --star-ink: #0d3326;
+    --star-opacity: 0.07;
+    --star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.2'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0L13 13M64 0L51 13M0 64L13 51M64 64L51 51M32 0v7M32 64v-7M0 32h7M64 32h-7'/%3E%3C/g%3E%3C/svg%3E");
 
-    --tone-good: #22c55e;
-    --tone-good-ink: #4ade80;
-    --tone-warning: #f5b014;
-    --tone-warning-ink: #fbbf24;
-    --tone-serious: #f07a45;
-    --tone-serious-ink: #fb9a6c;
-    --tone-critical: #e5484d;
-    --tone-critical-ink: #ff7b7f;
-    --tone-neutral: #7c8493;
+    --tone-good: #1f8a52;
+    --tone-good-ink: #17703f;
+    --tone-warning: #c98a0c;
+    --tone-warning-ink: #8a5d00;
+    --tone-serious: #d0662e;
+    --tone-serious-ink: #a8481a;
+    --tone-critical: #c8373d;
+    --tone-critical-ink: #a8262c;
+    --tone-neutral: #7a8279;
 
     --shadow-sm: none;
     --shadow-md: none;
-    --shadow-lg: 0 40px 120px -40px rgba(0, 0, 0, 0.9);
+    --shadow-lg: 0 40px 100px -50px rgba(70, 52, 22, 0.45);
 
-    --font: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font: 'Readex Pro Variable', 'Readex Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-    --background: 225 22% 3%;
-    --foreground: 220 14% 96%;
-    --border: 225 10% 14%;
-    --ring: 213 77% 56%;
+    --background: 39 47% 91%;
+    --foreground: 158 59% 13%;
+    --border: 40 25% 80%;
+    --ring: 161 75% 21%;
     --radius: 14px;
+  }
+
+  .theme-deep {
+    color-scheme: dark;
+    --page: #0d3326;
+    --soft: #0b2c21;
+    --surface: #114032;
+    --surface-2: #144a3a;
+    --surface-3: #185443;
+    --line: rgba(243, 236, 223, 0.16);
+    --line-strong: rgba(243, 236, 223, 0.3);
+    --hover-wash: rgba(243, 236, 223, 0.06);
+    --fg-rgb: 243 236 223;
+    --text: #f8f2e6;
+    --text-body: #e9e0cd;
+    --text-secondary: #ddd2bb;
+    --text-muted: #c4b99f;
+    --accent: #d9b97a;
+    --link: #e6c98d;
+    --cyan: #d9b97a;
+    --gold-ink: #e6c98d;
+    --star-ink: #f3ecdf;
+    --star-opacity: 0.06;
+    background: var(--page);
+    color: var(--text-body);
   }
 
   * {
@@ -92,8 +123,8 @@
   }
 
   ::selection {
-    background: rgba(129, 140, 248, 0.35);
-    color: #fff;
+    background: rgba(176, 138, 78, 0.35);
+    color: var(--text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -104,8 +135,7 @@
 }
 
 @layer components {
-  /* Pill buttons: solid white primary, hairline ghost secondary. */
-  /* Buttons use the console's blue accent: solid primary, blue-tinted ghost secondary. */
+  /* Pill buttons: solid deep-green primary, hairline ghost secondary. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -113,10 +143,10 @@
     gap: 8px;
     height: 44px;
     padding: 0 20px;
-    border: 1px solid rgba(125, 180, 240, 0.35);
+    border: 1px solid var(--line-strong);
     border-radius: 999px;
-    background: rgba(57, 135, 229, 0.1);
-    color: #ffffff;
+    background: transparent;
+    color: var(--text);
     font-size: 15px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -124,21 +154,29 @@
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
   .btn:hover {
-    background: rgba(57, 135, 229, 0.2);
-    border-color: rgba(125, 180, 240, 0.6);
+    background: var(--hover-wash);
+    border-color: var(--text);
   }
   .btn-primary {
-    border-color: rgba(255, 255, 255, 0.18);
-    background: linear-gradient(180deg, #4a95ee, #2f74d0);
-    color: #ffffff;
-    font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 28px -8px rgba(57, 135, 229, 0.8);
+    border-color: #0d3326;
+    background: #0d3326;
+    color: #f8f2e6;
+    font-weight: 500;
   }
   .btn-primary:hover {
-    background: linear-gradient(180deg, #5aa2f5, #3a7fdb);
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 36px -8px rgba(57, 135, 229, 0.95);
+    background: #0d5c43;
+    border-color: #0d5c43;
+    box-shadow: 0 10px 28px -12px rgba(13, 51, 38, 0.6);
     transform: translateY(-1px);
+  }
+  .theme-deep .btn-primary {
+    border-color: #e6c98d;
+    background: #e6c98d;
+    color: #0d3326;
+  }
+  .theme-deep .btn-primary:hover {
+    background: #f3dcaa;
+    border-color: #f3dcaa;
   }
   .btn-sm {
     height: 34px;
@@ -156,9 +194,9 @@
     line-height: 22px;
     font-weight: 500;
     white-space: nowrap;
-    color: #ffffff;
-    background: color-mix(in srgb, var(--tone) 22%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 50%, transparent);
+    color: var(--text);
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
   }
   .badge-dot {
     width: 6px;
@@ -185,8 +223,8 @@
   .panel {
     border: 1px solid var(--line);
     border-radius: 20px;
-    background: linear-gradient(180deg, #171c26, #12161e);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+    background: var(--surface);
+    box-shadow: 0 24px 60px -40px rgba(70, 52, 22, 0.45);
   }
   .panel-head {
     display: flex;
@@ -219,23 +257,31 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Display headings: white fading to a softer grey, as on current product sites. */
-  /* Display headings and section labels are solid colours: full contrast, no gradient fill. */
+  /* Display headings are solid ink; section labels in brass gold. */
   .text-display {
-    color: #ffffff;
+    color: var(--text);
   }
   .text-brand {
-    color: #7aeefe;
+    color: var(--gold-ink);
+  }
+
+  /* Eight-point star lattice: two squares at 45 degrees inside a ring, tiled. Colour and strength
+     come from --star-ink and --star-opacity, so it reads on sand and on deep green. */
+  .geo-pattern {
+    background-color: var(--star-ink);
+    opacity: var(--star-opacity);
+    -webkit-mask: var(--star-tile) 0 0 / 64px 64px repeat;
+    mask: var(--star-tile) 0 0 / 64px 64px repeat;
   }
 
   .grid-lines {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(13,51,38, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,51,38, 0.045) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 30%, transparent 80%);
   }
   .dot-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(13,51,38, 0.07) 1px, transparent 1px);
     background-size: 26px 26px;
     mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
   }
@@ -330,35 +376,6 @@
   }
 }
 
-.circuit .trace {
-  fill: none;
-  stroke-opacity: calc(0.45 + 0.55 * var(--hot, 0));
-  stroke-width: calc(1.2px + 1.1px * var(--hot, 0));
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.circuit .node {
-  fill-opacity: calc(0.4 + 0.6 * var(--hot, 0));
-}
-.circuit .pulse {
-  fill: none;
-  stroke: #22d3ee;
-  stroke-opacity: 0.85;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 0.15 1.15;
-  stroke-dashoffset: 0.15;
-  animation: circuit-pulse 5.5s linear infinite;
-}
-@keyframes circuit-pulse {
-  from {
-    stroke-dashoffset: 0.15;
-  }
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
 .live-dot {
   position: relative;
   display: inline-flex;
@@ -392,7 +409,6 @@
   .live-dot::after {
     animation: none;
   }
-  .circuit .pulse,
   .beam-pulse {
     animation: none;
     opacity: 0;
@@ -441,7 +457,7 @@
   stroke-width: 4;
   stroke-dasharray: 0.05 0.95;
   stroke-dashoffset: -0.015;
-  filter: drop-shadow(0 0 4px #a5f3fc);
+  filter: drop-shadow(0 0 4px #5c9c82);
 }
 @keyframes shield-trace {
   from {
@@ -532,8 +548,8 @@
   width: 5px;
   height: 6px;
   border-radius: 999px;
-  background: #cffafe;
-  box-shadow: 0 0 8px #22d3ee, 0 0 2px #fff;
+  background: #d9c39a;
+  box-shadow: 0 0 8px #0d5c43, 0 0 2px #fff;
   animation: flow-up 1.6s linear infinite;
 }
 @keyframes flow-up {
@@ -642,8 +658,8 @@
 @keyframes route-dest {
   0%,
   14% {
-    border-color: rgba(255, 255, 255, 0.12);
-    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(13,51,38, 0.12);
+    background-color: rgba(13,51,38, 0.03);
   }
   18%,
   60% {
@@ -652,8 +668,8 @@
   }
   75%,
   100% {
-    border-color: rgba(255, 255, 255, 0.12);
-    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(13,51,38, 0.12);
+    background-color: rgba(13,51,38, 0.03);
   }
 }
 .route-check {
@@ -701,27 +717,9 @@
   }
 }
 
-/* "the Audit." in the hero: the brand gradient flowing slowly through the words. */
+/* The hero's key words: solid accent green, no gradient. */
 .text-gradient-flow {
-  background: linear-gradient(90deg, #22d3ee 0%, #60a5fa 25%, #818cf8 50%, #a78bfa 62%, #22d3ee 100%);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-flow 6s linear infinite;
-}
-@keyframes gradient-flow {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: -200% 50%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .text-gradient-flow {
-    animation: none;
-  }
+  color: var(--accent);
 }
 
 @media (forced-colors: active) {

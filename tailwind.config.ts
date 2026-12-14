@@ -43,9 +43,11 @@ export default {
           muted: "var(--text-muted)",
         },
         accent: "var(--accent)",
+        fg: "rgb(var(--fg-rgb) / <alpha-value>)",
+        gold: { DEFAULT: "var(--gold)", ink: "var(--gold-ink)" },
         link: "var(--link)",
         cyan: "var(--cyan)",
-        indigo: "#6366f1",
+        indigo: "#b08a4e",
         tone: {
           good: "var(--tone-good)",
           "good-ink": "var(--tone-good-ink)",

@@ -35,11 +35,10 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CircuitBackdrop from "@/components/CircuitBackdrop";
 import ShieldMonitor from "@/components/ShieldMonitor";
 import { Reveal, SpotlightCard } from "@/components/motion";
 import { EASE_OUT, useDesktop3D } from "@/lib/motion";
-import logo from "@/assets/brand/nigehbaan-logo.png";
+import logo from "@/assets/brand/nigehbaan-mark.svg";
 
 const CONTACT_URL = "https://jb-agiledev.com/contact";
 
@@ -85,7 +84,7 @@ const transfer = [
   ["Independence", "The platform keeps running without renewal fees or vendor access."],
 ];
 
-const well = "rounded-xl border border-line bg-[#0b0d12] px-4 py-3.5 mono text-[13.5px] leading-relaxed text-ink-body";
+const well = "rounded-xl border border-line bg-[#f8f2e6] px-4 py-3.5 mono text-[13.5px] leading-relaxed text-ink-body";
 
 const builtIn: { t: string; d: string; icon: LucideIcon; label: string; specimen: ReactNode }[] = [
   {
@@ -118,7 +117,7 @@ const builtIn: { t: string; d: string; icon: LucideIcon; label: string; specimen
     label: "detections",
     specimen: (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span className="rounded-md bg-[rgba(57,135,229,0.18)] px-2 py-0.5 text-[#a8cbff] ring-1 ring-[rgba(125,180,240,0.3)]">T1110</span>
+        <span className="rounded-md bg-[rgba(13,92,67,0.18)] px-2 py-0.5 text-[#0d5c43] ring-1 ring-[rgba(13,92,67,0.3)]">T1110</span>
         <span className="text-ink">Brute force</span>
         <span aria-hidden="true" className="text-ink-secondary">
           →
@@ -190,7 +189,7 @@ const Section = ({ id, children, soft = false }: { id: string; children: ReactNo
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className={`relative scroll-mt-20 border-t border-line py-14 lg:py-20 ${soft ? "bg-white/[0.03]" : ""}`}
+    className={`relative scroll-mt-20 border-t border-line py-14 lg:py-20 ${soft ? "bg-fg/[0.03]" : ""}`}
   >
     <div className="container relative">{children}</div>
   </section>
@@ -211,19 +210,17 @@ const Hero = () => {
 
   return (
     <header className="relative overflow-hidden pb-8 pt-24 lg:pb-10 lg:pt-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_45%_60%_at_85%_40%,rgba(57,135,229,0.22),transparent_70%),radial-gradient(ellipse_50%_50%_at_10%_0%,rgba(34,211,238,0.10),transparent_70%)]"
-      />
-      <div aria-hidden="true" className="noise pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(180deg,#000_20%,transparent_90%)]">
+        <div className="geo-pattern absolute inset-0" />
+      </div>
 
       <div className="container relative grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12">
         <div>
           <motion.p {...enter(0)} className="mb-5 flex items-center gap-4">
-            <span lang="ur" dir="rtl" className="font-urdu text-[28px] leading-[1.7] text-cyan" title="Nigehbaan: guardian">
+            <span lang="ur" dir="rtl" className="font-urdu text-[28px] leading-[1.7] text-accent" title="Nigehbaan: guardian">
               نگہبان
             </span>
-            <span className="h-6 w-px bg-white/20" aria-hidden="true" />
+            <span className="h-6 w-px bg-fg/20" aria-hidden="true" />
             <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">Nigehbaan Systems</span>
           </motion.p>
           <motion.h1
@@ -236,7 +233,7 @@ const Hero = () => {
           <motion.p {...enter(0.14)} className="mt-5 text-[20px] font-medium tracking-[-0.015em] text-ink sm:text-[23px]">
             People, systems and AI
           </motion.p>
-          <motion.p {...enter(0.17)} className="mt-3 max-w-[760px] text-pretty text-[18px] font-medium leading-[1.5] tracking-[-0.01em] text-cyan sm:text-[20px]">
+          <motion.p {...enter(0.17)} className="mt-3 max-w-[760px] text-pretty text-[18px] font-medium leading-[1.5] tracking-[-0.01em] text-accent sm:text-[20px]">
             Proof your security controls work, produced by an AI analyst inside your walls.
           </motion.p>
           <motion.p {...enter(0.2)} className="mt-3 max-w-[760px] text-pretty text-[17px] leading-[1.75] text-ink-body sm:text-[18px]">
@@ -282,14 +279,14 @@ const RegulatorStrip = () => {
   const names = fanout.map((f) => f.name);
   const run = [...names, ...names, ...names];
   return (
-    <div className="border-y border-line bg-white/[0.025]">
+    <div className="border-y border-line bg-fg/[0.025]">
       <div className="container flex flex-col gap-3 py-5 lg:flex-row lg:items-center lg:gap-10">
         <p className="shrink-0 text-[14px] font-medium text-ink-body">Mapped to your regulator's controls</p>
         <div className="fade-x relative min-w-0 flex-1 overflow-hidden" aria-label={`Regulators: ${names.join(", ")}`}>
           <ul className="marquee flex w-max" aria-hidden="true">
             {[...run, ...run].map((n, i) => (
               <li key={i} className="flex items-center gap-2.5 whitespace-nowrap pr-12 text-[17px] font-semibold tracking-[-0.015em] text-ink">
-                <ShieldCheck size={17} strokeWidth={1.9} className="text-[#7aeefe]" />
+                <ShieldCheck size={17} strokeWidth={1.9} className="text-[#0d5c43]" />
                 {n}
               </li>
             ))}
@@ -361,33 +358,33 @@ const ConsoleCard = () => {
   return (
     <figure
       aria-label="Illustrative console: an isolated enclave with no outbound path, 12 months of logs retained in the boundary, 42 of 44 log sources reporting, live detections each mapped to a MITRE ATT&CK technique and a control, an events chart, and two silent log sources flagged as an evidence gap."
-      className="relative overflow-hidden rounded-[20px] border border-white/[0.14] bg-[#0b0e13] shadow-[0_0_0_1px_rgba(0,0,0,0.6),0_50px_140px_-30px_rgba(0,0,0,0.95)]"
+      className="relative overflow-hidden rounded-[20px] border border-fg/[0.14] bg-[#fbf7ef] shadow-[0_0_0_1px_rgba(70,52,22,0.18),0_50px_140px_-30px_rgba(70,52,22,0.28)]"
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(57,135,229,0.9),rgba(34,211,238,0.8),transparent)]"
+        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(13,92,67,0.9),rgba(13,92,67,0.8),transparent)]"
       />
 
       {/* Window bar */}
-      <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] bg-white/[0.02] px-5 py-3" aria-hidden="true">
+      <div className="flex items-center justify-between gap-4 border-b border-fg/[0.1] bg-fg/[0.02] px-5 py-3" aria-hidden="true">
         <div className="flex items-center gap-4">
           <span className="hidden gap-1.5 sm:flex">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.16]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.16]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/[0.16]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-fg/[0.16]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-fg/[0.16]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-fg/[0.16]" />
           </span>
           <p className="flex items-center gap-2 text-[13.5px] font-medium text-ink">
             <img src={logo} alt="" width={18} height={18} className="h-[18px] w-[18px]" />
             Nigehbaan Systems · Console
           </p>
         </div>
-        <div className="hidden h-8 flex-1 items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 text-[12.5px] text-ink-secondary md:flex md:max-w-[320px]">
+        <div className="hidden h-8 flex-1 items-center gap-2 rounded-lg border border-fg/[0.1] bg-fg/[0.03] px-3 text-[12.5px] text-ink-secondary md:flex md:max-w-[320px]">
           <Search size={14} strokeWidth={1.8} />
           Search events
-          <span className="mono ml-auto rounded border border-white/[0.14] px-1.5 text-[11px]">/</span>
+          <span className="mono ml-auto rounded border border-fg/[0.14] px-1.5 text-[11px]">/</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-2.5 py-1 text-[12.5px] text-ink-body sm:flex">
+          <span className="hidden items-center gap-1.5 rounded-lg border border-fg/[0.1] bg-fg/[0.03] px-2.5 py-1 text-[12.5px] text-ink-body sm:flex">
             <Clock size={13} strokeWidth={1.8} />
             Last 24 hours
           </span>
@@ -397,15 +394,15 @@ const ConsoleCard = () => {
 
       <div className="grid md:grid-cols-[196px_minmax(0,1fr)]" aria-hidden="true">
         {/* Sidebar */}
-        <div className="hidden flex-col gap-0.5 border-r border-white/[0.1] p-3 md:flex">
+        <div className="hidden flex-col gap-0.5 border-r border-fg/[0.1] p-3 md:flex">
           {railItems.map(([Icon, label], i) => (
             <span
               key={label}
               className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] ${
-                i === 0 ? "bg-[rgba(57,135,229,0.16)] text-ink ring-1 ring-[rgba(125,180,240,0.25)]" : "text-ink-secondary"
+                i === 0 ? "bg-[rgba(13,92,67,0.16)] text-ink ring-1 ring-[rgba(13,92,67,0.25)]" : "text-ink-secondary"
               }`}
             >
-              <Icon size={15} strokeWidth={1.8} className={i === 0 ? "text-[#a8cbff]" : ""} />
+              <Icon size={15} strokeWidth={1.8} className={i === 0 ? "text-[#0d5c43]" : ""} />
               {label}
             </span>
           ))}
@@ -420,7 +417,7 @@ const ConsoleCard = () => {
               ["Retention", "12 months", "retention"],
               ["Sources", "42 of 44", "sources"],
             ].map(([k, v, kind]) => (
-              <div key={k} className="min-w-0 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-3">
+              <div key={k} className="min-w-0 rounded-xl border border-fg/[0.1] bg-fg/[0.03] px-4 py-3">
                 <p className="text-[12px] text-ink-secondary">{k}</p>
                 <p className="mt-1 flex items-center gap-2 whitespace-nowrap text-[16px] font-semibold tracking-tight text-ink">
                   {kind === "live" && <span className="live-dot tone-good" />}
@@ -429,13 +426,13 @@ const ConsoleCard = () => {
                 {kind === "retention" && (
                   <div className="mt-2 flex gap-0.5">
                     {Array.from({ length: 12 }, (_, i) => (
-                      <span key={i} className="h-1 flex-1 rounded-full bg-[linear-gradient(90deg,#22d3ee,#818cf8)]" />
+                      <span key={i} className="h-1 flex-1 rounded-full bg-[linear-gradient(90deg,#0d5c43,#b08a4e)]" />
                     ))}
                   </div>
                 )}
                 {kind === "sources" && (
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.1]">
-                    <div className="h-full rounded-full bg-[#fbbf24]" style={{ width: `${(42 / 44) * 100}%` }} />
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-fg/[0.1]">
+                    <div className="h-full rounded-full bg-[#9a6a00]" style={{ width: `${(42 / 44) * 100}%` }} />
                   </div>
                 )}
               </div>
@@ -444,22 +441,22 @@ const ConsoleCard = () => {
 
           <div className="grid gap-3 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
             {/* Live detections */}
-            <div className="overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.02]">
-              <div className="flex items-center justify-between border-b border-white/[0.1] px-4 py-2.5">
+            <div className="overflow-hidden rounded-xl border border-fg/[0.1] bg-fg/[0.02]">
+              <div className="flex items-center justify-between border-b border-fg/[0.1] px-4 py-2.5">
                 <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
                   <span className="live-dot tone-serious" />
                   Live detections
                 </p>
                 <p className="mono text-[11.5px] text-ink-secondary">streaming</p>
               </div>
-              <ul className="relative divide-y divide-white/[0.07] overflow-hidden" style={{ height: DET_ROW * 4 }}>
+              <ul className="relative divide-y divide-fg/[0.07] overflow-hidden" style={{ height: DET_ROW * 4 }}>
                 <AnimatePresence initial={false} mode="popLayout">
                   {rows.map(({ key, det, time }) => (
                     <motion.li
                       key={key}
                       layout={!reduce}
-                      initial={reduce ? false : { opacity: 0, y: -10, backgroundColor: "rgba(57,135,229,0.16)" }}
-                      animate={{ opacity: 1, y: 0, backgroundColor: "rgba(57,135,229,0)" }}
+                      initial={reduce ? false : { opacity: 0, y: -10, backgroundColor: "rgba(13,92,67,0.16)" }}
+                      animate={{ opacity: 1, y: 0, backgroundColor: "rgba(13,92,67,0)" }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], backgroundColor: { duration: 1.4 } }}
                       className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 md:grid-cols-[64px_minmax(0,1fr)_auto]"
@@ -468,7 +465,7 @@ const ConsoleCard = () => {
                       <span className="mono num hidden text-[12px] text-ink-secondary md:block">{time}</span>
                       <div className="min-w-0">
                         <p className="truncate text-[13px] text-ink">{det.what}</p>
-                        <p className="mono truncate text-[11.5px] text-[#a8cbff]">
+                        <p className="mono truncate text-[11.5px] text-[#0d5c43]">
                           {det.id} → {det.ctl}
                         </p>
                       </div>
@@ -483,8 +480,8 @@ const ConsoleCard = () => {
             </div>
 
             {/* Events */}
-            <div className="flex flex-col rounded-xl border border-white/[0.1] bg-white/[0.02]">
-              <div className="flex items-center justify-between border-b border-white/[0.1] px-4 py-2.5">
+            <div className="flex flex-col rounded-xl border border-fg/[0.1] bg-fg/[0.02]">
+              <div className="flex items-center justify-between border-b border-fg/[0.1] px-4 py-2.5">
                 <p className="text-[13px] font-semibold text-ink">Events</p>
                 <p className="mono text-[11.5px] text-ink-secondary">per hour</p>
               </div>
@@ -497,9 +494,9 @@ const ConsoleCard = () => {
                       height: `${h}%`,
                       background:
                         i === bars.length - 1
-                          ? "linear-gradient(180deg,#cffafe,#22d3ee)"
-                          : "linear-gradient(180deg,rgba(129,140,248,0.9),rgba(57,135,229,0.55))",
-                      boxShadow: i === bars.length - 1 ? "0 0 12px rgba(34,211,238,0.7)" : undefined,
+                          ? "linear-gradient(180deg,#d9c39a,#0d5c43)"
+                          : "linear-gradient(180deg,rgba(176,138,78,0.9),rgba(13,92,67,0.55))",
+                      boxShadow: i === bars.length - 1 ? "0 0 12px rgba(13,92,67,0.7)" : undefined,
                     }}
                   />
                 ))}
@@ -512,7 +509,7 @@ const ConsoleCard = () => {
               <p className="text-[12.5px] text-ink-body">Evidence · centralised logging</p>
               <span className="mono num text-[12px] text-ink-body">42/44</span>
             </div>
-            <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.1]">
+            <div className="mt-2 h-1 overflow-hidden rounded-full bg-fg/[0.1]">
               <div className="h-full rounded-full bg-[image:var(--brand-gradient)]" style={{ width: `${(42 / 44) * 100}%` }} />
             </div>
             <p className="mt-2 text-[13px] text-ink">
@@ -540,7 +537,7 @@ const ProductShot = () => {
         <div ref={ref} className="relative mx-auto max-w-[1180px]" style={{ perspective: 1600 }}>
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-[10%] h-[1200px] w-[2400px] -translate-x-1/2 rounded-[50%] bg-page shadow-[0_-24px_120px_-10px_rgba(99,102,241,0.5),inset_0_1px_0_rgba(129,140,248,0.85),inset_0_2px_30px_-8px_rgba(34,211,238,0.4)]"
+            className="absolute left-1/2 top-[10%] h-[1200px] w-[2400px] -translate-x-1/2 rounded-[50%] bg-page shadow-[0_-24px_120px_-10px_rgba(176,138,78,0.5),inset_0_1px_0_rgba(176,138,78,0.85),inset_0_2px_30px_-8px_rgba(13,92,67,0.4)]"
           />
           <motion.div
             className="relative"
@@ -610,16 +607,16 @@ const RegulationBeams = () => {
             <defs>
               {beams.map((b, i) => (
                 <linearGradient key={i} id={`beam-${i}`} gradientUnits="userSpaceOnUse" x1={b.x1} y1="0" x2={b.x2} y2="0">
-                  <stop offset="0" stopColor="#22d3ee" />
-                  <stop offset="1" stopColor="#818cf8" />
+                  <stop offset="0" stopColor="#0d5c43" />
+                  <stop offset="1" stopColor="#b08a4e" />
                 </linearGradient>
               ))}
             </defs>
             {beams.map((b, i) => (
               <g key={i}>
-                <path d={b.d} fill="none" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
+                <path d={b.d} fill="none" stroke="rgba(13,51,38,0.09)" strokeWidth="1" />
                 <path d={b.d} pathLength={1} className="beam-pulse" stroke={`url(#beam-${i})`} style={{ animationDelay: `${i * 0.4}s` }} />
-                <circle cx={b.ex} cy={b.ey} r="3.5" fill="#0a0c11" stroke="rgba(129,140,248,0.8)" strokeWidth="1.5" />
+                <circle cx={b.ex} cy={b.ey} r="3.5" fill="#fbf7ef" stroke="rgba(176,138,78,0.8)" strokeWidth="1.5" />
               </g>
             ))}
           </svg>
@@ -658,7 +655,7 @@ const RegulationBeams = () => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.4 + i * 0.12 }}
-              className="grid gap-1 rounded-xl border border-line bg-white/[0.025] px-5 py-4 transition-colors hover:border-white/[0.16] hover:bg-white/[0.045] sm:grid-cols-[170px_minmax(0,1fr)] sm:items-center sm:gap-6"
+              className="grid gap-1 rounded-xl border border-line bg-fg/[0.025] px-5 py-4 transition-colors hover:border-fg/[0.16] hover:bg-fg/[0.045] sm:grid-cols-[170px_minmax(0,1fr)] sm:items-center sm:gap-6"
             >
               <span className="text-[15px] font-semibold tracking-[-0.01em] text-ink">{f.name}</span>
               <span className="text-[14.5px] leading-relaxed text-ink-body">{f.duty}</span>
@@ -673,20 +670,20 @@ const RegulationBeams = () => {
 // ── Capabilities: bento cards, each with a live visual ───────────────────────
 
 const visualWell =
-  "relative flex h-[176px] items-center justify-center overflow-hidden border-b border-line bg-[radial-gradient(ellipse_70%_80%_at_50%_0%,rgba(129,140,248,0.10),transparent_70%)] px-6";
+  "relative flex h-[176px] items-center justify-center overflow-hidden border-b border-line bg-[radial-gradient(ellipse_70%_80%_at_50%_0%,rgba(176,138,78,0.10),transparent_70%)] px-6";
 
 const EvidenceVisual = () => {
   const reduce = useReducedMotion();
   return (
     <div className="grid w-full max-w-xl gap-3 sm:grid-cols-[1fr_1.15fr]" aria-hidden="true">
-      <div className="rounded-xl border border-line bg-[#0b0d12] p-4">
+      <div className="rounded-xl border border-line bg-[#f8f2e6] p-4">
         <p className="text-xs text-ink-muted">Retention</p>
         <p className="mt-0.5 text-xl font-semibold tracking-tight text-ink">12 months</p>
         <div className="mt-4 flex h-10 items-end gap-1">
           {Array.from({ length: 12 }, (_, i) => (
             <motion.span
               key={i}
-              className="flex-1 origin-bottom rounded-[3px] bg-[linear-gradient(180deg,#818cf8,#22d3ee)]"
+              className="flex-1 origin-bottom rounded-[3px] bg-[linear-gradient(180deg,#b08a4e,#0d5c43)]"
               style={{ height: `${45 + ((i * 37) % 55)}%`, opacity: 0.55 + i * 0.035 }}
               initial={reduce ? false : { scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
@@ -696,7 +693,7 @@ const EvidenceVisual = () => {
           ))}
         </div>
       </div>
-      <ul className="flex flex-col justify-center gap-0.5 rounded-xl border border-line bg-[#0b0d12] p-3 text-[13px]">
+      <ul className="flex flex-col justify-center gap-0.5 rounded-xl border border-line bg-[#f8f2e6] p-3 text-[13px]">
         {[
           ["Access monitoring", true],
           ["Privileged access", true],
@@ -720,23 +717,23 @@ const BoundaryVisual = () => {
       <svg width="240" height="164" viewBox="0 0 240 164" className="absolute inset-0 overflow-visible">
         <defs>
           <radialGradient id="bv-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0.6" stopColor="#22d3ee" stopOpacity="0" />
-            <stop offset="1" stopColor="#22d3ee" stopOpacity="0.16" />
+            <stop offset="0.6" stopColor="#0d5c43" stopOpacity="0" />
+            <stop offset="1" stopColor="#0d5c43" stopOpacity="0.16" />
           </radialGradient>
         </defs>
         <circle cx={C.x} cy={C.y} r="60" fill="url(#bv-glow)" />
-        <circle cx={C.x} cy={C.y} r="60" fill="none" stroke="#22d3ee" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 5" />
-        <circle cx={C.x} cy={C.y} r="40" fill="none" stroke="#ffffff" strokeOpacity="0.1" />
-        <circle cx={C.x} cy={C.y} r="21" fill="none" stroke="#ffffff" strokeOpacity="0.1" />
+        <circle cx={C.x} cy={C.y} r="60" fill="none" stroke="#0d5c43" strokeOpacity="0.7" strokeWidth="1.5" strokeDasharray="4 5" />
+        <circle cx={C.x} cy={C.y} r="40" fill="none" stroke="#0d3326" strokeOpacity="0.1" />
+        <circle cx={C.x} cy={C.y} r="21" fill="none" stroke="#0d3326" strokeOpacity="0.1" />
 
         {/* Data moving inside the boundary. */}
         <g className="orbit" style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
-          <circle cx={C.x + 40} cy={C.y} r="3" fill="#a5f3fc" />
-          <circle cx={C.x - 40} cy={C.y} r="2.5" fill="#818cf8" />
+          <circle cx={C.x + 40} cy={C.y} r="3" fill="#5c9c82" />
+          <circle cx={C.x - 40} cy={C.y} r="2.5" fill="#b08a4e" />
         </g>
         <g className="orbit-reverse" style={{ transformOrigin: `${C.x}px ${C.y}px` }}>
-          <circle cx={C.x} cy={C.y - 21} r="2.5" fill="#a5f3fc" />
-          <circle cx={C.x} cy={C.y + 21} r="2.5" fill="#a5f3fc" />
+          <circle cx={C.x} cy={C.y - 21} r="2.5" fill="#5c9c82" />
+          <circle cx={C.x} cy={C.y + 21} r="2.5" fill="#5c9c82" />
         </g>
 
         {/* Packets heading out, stopped at the ring. */}
@@ -746,16 +743,16 @@ const BoundaryVisual = () => {
           [265, "2.8s"],
         ].map(([angle, delay]) => (
           <g key={angle as number} transform={`rotate(${angle} ${C.x} ${C.y})`}>
-            <circle className="escape" style={{ animationDelay: delay as string }} cx={C.x} cy={C.y - 6} r="3.5" fill="#ff8a50" />
+            <circle className="escape" style={{ animationDelay: delay as string }} cx={C.x} cy={C.y - 6} r="3.5" fill="#d0662e" />
             <g className="blocked" style={{ animationDelay: delay as string }}>
-              <circle cx={C.x} cy={C.y - 60} r="8" fill="rgba(255,92,97,0.18)" stroke="#ff5c61" strokeWidth="1.5" />
-              <path d={`M${C.x - 3} ${C.y - 63} l6 6 m0 -6 l-6 6`} stroke="#ffb4b6" strokeWidth="1.6" strokeLinecap="round" />
+              <circle cx={C.x} cy={C.y - 60} r="8" fill="rgba(255,92,97,0.18)" stroke="#c8373d" strokeWidth="1.5" />
+              <path d={`M${C.x - 3} ${C.y - 63} l6 6 m0 -6 l-6 6`} stroke="#b4232a" strokeWidth="1.6" strokeLinecap="round" />
             </g>
           </g>
         ))}
       </svg>
-      <span className="absolute left-1/2 top-[72px] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#0f1a22] ring-1 ring-[rgba(34,211,238,0.55)] shadow-[0_0_24px_-4px_rgba(34,211,238,0.6)]">
-        <ShieldCheck size={18} strokeWidth={1.9} className="text-[#7aeefe]" />
+      <span className="absolute left-1/2 top-[72px] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f8f2e6] ring-1 ring-[rgba(13,92,67,0.55)] shadow-[0_0_24px_-4px_rgba(13,92,67,0.6)]">
+        <ShieldCheck size={18} strokeWidth={1.9} className="text-[#0d5c43]" />
       </span>
       <span className="badge tone-good absolute bottom-0 left-1/2 -translate-x-1/2">
         <span className="live-dot tone-good" />0 outbound
@@ -776,16 +773,16 @@ const OwnedTree = () => {
   }, [reduce, items.length]);
 
   return (
-    <div className="w-full max-w-[270px] rounded-xl border border-white/[0.13] bg-[#090c12] p-3 mono text-[13px]" aria-hidden="true">
+    <div className="w-full max-w-[270px] rounded-xl border border-fg/[0.13] bg-[#f8f2e6] p-3 mono text-[13px]" aria-hidden="true">
       <p className="mb-1.5 flex items-center gap-2 px-2 text-ink">
-        <KeyRound size={14} strokeWidth={1.9} className="text-[#fbbf24] drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]" />
+        <KeyRound size={14} strokeWidth={1.9} className="text-[#9a6a00] drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]" />
         nigehbaan/
       </p>
       <ul className="relative">
         {step < items.length && (
           <motion.span
             layoutId="owned-select"
-            className="absolute inset-x-0 h-[26px] rounded-md bg-[rgba(57,135,229,0.18)] ring-1 ring-[rgba(125,180,240,0.35)]"
+            className="absolute inset-x-0 h-[26px] rounded-md bg-[rgba(13,92,67,0.18)] ring-1 ring-[rgba(13,92,67,0.35)]"
             style={{ top: step * 26 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
           />
@@ -794,7 +791,7 @@ const OwnedTree = () => {
           <li key={f} className="relative flex h-[26px] items-center justify-between px-2">
             <span className="flex items-center gap-2">
               <span className="text-ink-muted">{i === items.length - 1 ? "└─" : "├─"}</span>
-              <Folder size={13} strokeWidth={1.9} className={i <= step ? "text-[#a8cbff]" : "text-ink-muted"} />
+              <Folder size={13} strokeWidth={1.9} className={i <= step ? "text-[#0d5c43]" : "text-ink-muted"} />
               <span className={i <= step ? "text-ink" : "text-ink-secondary"}>{f}</span>
             </span>
             <Check
@@ -823,23 +820,23 @@ const AlertRouting = () => {
           const d = `M120 75 C 158 75, 158 ${y + 15}, 192 ${y + 15}`;
           return (
             <g key={label}>
-              <path d={d} fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.25" />
+              <path d={d} fill="none" stroke="#0d3326" strokeOpacity="0.14" strokeWidth="1.25" />
               <path
                 d={d}
                 pathLength={1}
                 className="route-light"
-                stroke="#7aeefe"
+                stroke="#0d5c43"
                 strokeWidth="2.5"
-                style={{ animationDelay: `${i * 0.75}s`, filter: "drop-shadow(0 0 4px #22d3ee)" }}
+                style={{ animationDelay: `${i * 0.75}s`, filter: "drop-shadow(0 0 4px #0d5c43)" }}
               />
             </g>
           );
         })}
       </svg>
-      <div className="absolute left-0 top-[44px] w-[120px] rounded-xl border border-white/[0.14] bg-[#0b0e14] px-3 py-2.5 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)]">
+      <div className="absolute left-0 top-[44px] w-[120px] rounded-xl border border-fg/[0.14] bg-[#fbf7ef] px-3 py-2.5 shadow-[0_10px_24px_-12px_rgba(70,52,22,0.28)]">
         <div className="flex items-center justify-between">
           <span className="mono text-[11px] text-link">T1110</span>
-          <span className="h-2 w-2 rounded-full bg-[#ff8a50] shadow-[0_0_8px_#ff8a50]" />
+          <span className="h-2 w-2 rounded-full bg-[#d0662e] shadow-[0_0_8px_#d0662e]" />
         </div>
         <p className="mt-1 text-[11.5px] font-medium leading-tight text-ink">Repeated failed logins</p>
       </div>
@@ -869,8 +866,8 @@ const StoresStack = () => (
             key={s}
             className={`absolute inset-0 grid place-items-center rounded-xl border text-[12px] font-medium transition-transform duration-500 ease-out [transform:translateZ(calc(var(--i)*18px))] group-hover:[transform:translateZ(calc(var(--i)*30px))] ${
               i === 3
-                ? "border-[rgba(129,140,248,0.7)] bg-[linear-gradient(135deg,rgba(34,211,238,0.22),rgba(129,140,248,0.3))] text-ink shadow-[0_0_40px_-6px_rgba(129,140,248,0.7)]"
-                : "border-white/[0.12] bg-[#11141b]"
+                ? "border-[rgba(176,138,78,0.7)] bg-[linear-gradient(135deg,rgba(13,92,67,0.22),rgba(176,138,78,0.3))] text-ink shadow-[0_0_40px_-6px_rgba(176,138,78,0.7)]"
+                : "border-fg/[0.12] bg-[#f8f2e6]"
             }`}
             style={{ ["--i" as string]: i }}
           >
@@ -882,7 +879,7 @@ const StoresStack = () => (
     <ul className="hidden flex-col gap-1.5 text-[12.5px] sm:flex">
       {["OpenSearch", "ClickHouse", "PostgreSQL", "archive"].map((s, i) => (
         <li key={s} className={`flex items-center gap-2 ${i === 0 ? "text-ink" : "text-ink-muted"}`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-[#818cf8] shadow-[0_0_8px_#818cf8]" : "bg-white/20"}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-[#b08a4e] shadow-[0_0_8px_#b08a4e]" : "bg-fg/20"}`} />
           {s}
         </li>
       ))}
@@ -947,7 +944,7 @@ const Bento = () => (
       </Reveal>
     ))}
     <Reveal className="md:col-span-2 lg:col-span-3">
-      <div className="grid gap-3 rounded-2xl border border-dashed border-white/[0.12] px-6 py-5 lg:grid-cols-[150px_1fr_1fr] lg:items-start lg:gap-10">
+      <div className="grid gap-3 rounded-2xl border border-dashed border-fg/[0.12] px-6 py-5 lg:grid-cols-[150px_1fr_1fr] lg:items-start lg:gap-10">
         <p className="text-[13.5px] font-medium text-tone-warning-ink">In development</p>
         <p className="text-[14.5px] leading-[1.65] text-ink-secondary">
           An alert review and incident register: who reviewed each alert, how it was classified and
@@ -970,7 +967,7 @@ const Flow = ({ n, className, opacity }: { n: number; className: string; opacity
   <motion.div className={className} style={opacity ? { opacity } : undefined} aria-hidden="true">
     {Array.from({ length: n }, (_, i) => (
       <div key={i} className="flex justify-center">
-        <span className="relative block h-10 w-px overflow-hidden bg-[linear-gradient(180deg,rgba(129,140,248,0.7),rgba(34,211,238,0.7))]">
+        <span className="relative block h-10 w-px overflow-hidden bg-[linear-gradient(180deg,rgba(176,138,78,0.7),rgba(13,92,67,0.7))]">
           <span className="flow-dot" style={{ animationDelay: `${(i * 0.45) % 1.6}s` }} />
         </span>
       </div>
@@ -979,8 +976,8 @@ const Flow = ({ n, className, opacity }: { n: number; className: string; opacity
 );
 
 const tile =
-  "flex items-center gap-3 rounded-xl border border-white/[0.14] bg-[linear-gradient(180deg,#181d28,#141821)] px-4 py-3.5 text-[14.5px] font-medium text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_16px_32px_-18px_rgba(0,0,0,0.9)]";
-const tileIcon = "grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[rgba(57,135,229,0.16)] text-[#a8cbff] ring-1 ring-[rgba(125,180,240,0.3)]";
+  "flex items-center gap-3 rounded-xl border border-fg/[0.14] bg-[linear-gradient(180deg,#fbf7ef,#fbf7ef)] px-4 py-3.5 text-[14.5px] font-medium text-ink shadow-[inset_0_1px_0_rgba(13,51,38,0.06),0_16px_32px_-18px_rgba(70,52,22,0.28)]";
+const tileIcon = "grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[rgba(13,92,67,0.16)] text-[#0d5c43] ring-1 ring-[rgba(13,92,67,0.3)]";
 
 const BoundaryDiagram = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -1004,17 +1001,17 @@ const BoundaryDiagram = () => {
       <div ref={ref} style={{ perspective: 2000 }}>
         <motion.div
           style={on3D ? { rotateX, rotateZ, scale, ...preserve } : undefined}
-          className="relative overflow-hidden rounded-[28px] border border-white/[0.14] bg-[linear-gradient(180deg,#10141c,#0c0f15)] p-4 shadow-[0_50px_120px_-50px_rgba(0,0,0,0.95)] sm:p-6 lg:p-10"
+          className="relative overflow-hidden rounded-[28px] border border-fg/[0.14] bg-[linear-gradient(180deg,#f8f2e6,#efe6d4)] p-4 shadow-[0_50px_120px_-50px_rgba(70,52,22,0.28)] sm:p-6 lg:p-10"
         >
           <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-70" />
           <div
             style={on3D ? preserve : undefined}
-            className="relative rounded-2xl border border-[rgba(34,211,238,0.5)] bg-[rgba(34,211,238,0.03)] p-4 pt-16 shadow-[inset_0_0_80px_-40px_rgba(34,211,238,0.55),0_0_0_4px_rgba(34,211,238,0.05)] sm:p-6 sm:pt-16 lg:p-8 lg:pt-[4.5rem]"
+            className="relative rounded-2xl border border-[rgba(13,92,67,0.5)] bg-[rgba(13,92,67,0.03)] p-4 pt-16 shadow-[inset_0_0_80px_-40px_rgba(13,92,67,0.55),0_0_0_4px_rgba(13,92,67,0.05)] sm:p-6 sm:pt-16 lg:p-8 lg:pt-[4.5rem]"
           >
             <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6 lg:inset-x-8 lg:top-5">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(34,211,238,0.45)] bg-[rgba(8,30,38,0.9)] px-3 py-1 text-[13px] font-medium text-[#a5f3fc]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(13,92,67,0.45)] bg-[rgba(13,92,67,0.12)] px-3 py-1 text-[13px] font-medium text-[#0d5c43]">
                 <Lock size={13} strokeWidth={2} aria-hidden="true" />
-                Your boundary<span className="hidden text-[#a5f3fc]/80 sm:inline"> · on-premises, private cloud or air-gapped</span>
+                Your boundary<span className="hidden text-[#0d5c43]/80 sm:inline"> · on-premises, private cloud or air-gapped</span>
               </p>
               <span className="badge tone-good">
                 <span className="live-dot tone-good" aria-hidden="true" />0 outbound
@@ -1035,24 +1032,24 @@ const BoundaryDiagram = () => {
 
             <motion.div
               style={on3D ? { z: zCore } : undefined}
-              className="mt-3 rounded-2xl bg-[linear-gradient(135deg,#22d3ee,#818cf8_55%,#a855f7)] p-px shadow-[0_0_90px_-20px_rgba(129,140,248,0.7)] sm:mt-0"
+              className="mt-3 rounded-2xl bg-[linear-gradient(135deg,#0d5c43,#b08a4e_55%,#8a6a36)] p-px shadow-[0_0_90px_-20px_rgba(176,138,78,0.7)] sm:mt-0"
             >
-              <div className="rounded-[15px] bg-[linear-gradient(180deg,#121722,#0e1219)] p-5 lg:p-6">
+              <div className="rounded-[15px] bg-[linear-gradient(180deg,#fbf7ef,#f6efe2)] p-5 lg:p-6">
                 <p className="mb-5 flex items-center gap-2.5 text-[18px] font-semibold tracking-[-0.02em] text-ink">
                   <img src={logo} alt="" width={26} height={26} className="h-[26px] w-[26px]" />
                   Nigehbaan core
                 </p>
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                   {coreCells.map(([t, s, Icon]) => (
-                    <div key={t} className="rounded-xl border border-white/[0.12] bg-white/[0.04] p-4">
-                      <Icon size={18} strokeWidth={1.8} className="mb-3 text-[#7aeefe]" aria-hidden="true" />
+                    <div key={t} className="rounded-xl border border-fg/[0.12] bg-fg/[0.04] p-4">
+                      <Icon size={18} strokeWidth={1.8} className="mb-3 text-[#0d5c43]" aria-hidden="true" />
                       <p className="text-[15.5px] font-semibold tracking-[-0.01em] text-ink">{t}</p>
                       <p className="mt-1 text-[13.5px] leading-snug text-ink-body">{s}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-3 text-[14px] text-ink-body">
-                  <Database size={16} strokeWidth={1.8} className="shrink-0 text-[#7aeefe]" aria-hidden="true" />
+                <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-fg/[0.12] bg-fg/[0.04] px-4 py-3 text-[14px] text-ink-body">
+                  <Database size={16} strokeWidth={1.8} className="shrink-0 text-[#0d5c43]" aria-hidden="true" />
                   <span>
                     <span className="font-semibold text-ink">Open store</span> · OpenSearch · ClickHouse · PostgreSQL · archive
                   </span>
@@ -1074,7 +1071,7 @@ const BoundaryDiagram = () => {
           </div>
         </motion.div>
       </div>
-      <figcaption className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.04] px-4 py-2 text-center text-[14px] text-ink-body">
+      <figcaption className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-fg/[0.14] bg-fg/[0.04] px-4 py-2 text-center text-[14px] text-ink-body">
         <Lock size={14} strokeWidth={1.9} className="shrink-0 text-tone-good-ink" aria-hidden="true" />
         No telemetry, no licence check and no vendor access crosses the line
       </figcaption>
@@ -1086,7 +1083,6 @@ const BoundaryDiagram = () => {
 
 const NigehbaanSystems = () => (
   <div className="relative min-h-screen overflow-x-clip text-ink-body">
-    <CircuitBackdrop variant="page" />
     <Navbar />
     <main id="main">
     <Hero />
@@ -1142,7 +1138,7 @@ const NigehbaanSystems = () => (
           <Reveal key={x.t} delay={(i % 2) * 0.06}>
             <SpotlightCard className="panel flex h-full flex-col rounded-2xl p-6">
               <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[rgba(57,135,229,0.16)] text-[#a8cbff] ring-1 ring-[rgba(125,180,240,0.32)]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[rgba(13,92,67,0.16)] text-[#0d5c43] ring-1 ring-[rgba(13,92,67,0.32)]">
                   <x.icon size={20} strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <div>
@@ -1151,11 +1147,11 @@ const NigehbaanSystems = () => (
                 </div>
               </div>
               <div className="mt-6 flex flex-1 flex-col justify-end">
-                <div className="overflow-hidden rounded-xl border border-white/[0.13] bg-[#090c12] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                  <div className="flex items-center gap-1.5 border-b border-white/[0.09] px-3.5 py-2" aria-hidden="true">
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
-                    <span className="h-2 w-2 rounded-full bg-white/20" />
+                <div className="overflow-hidden rounded-xl border border-fg/[0.13] bg-[#f8f2e6] shadow-[inset_0_1px_0_rgba(13,51,38,0.04)]">
+                  <div className="flex items-center gap-1.5 border-b border-fg/[0.09] px-3.5 py-2" aria-hidden="true">
+                    <span className="h-2 w-2 rounded-full bg-fg/20" />
+                    <span className="h-2 w-2 rounded-full bg-fg/20" />
+                    <span className="h-2 w-2 rounded-full bg-fg/20" />
                     <span className="mono ml-2 text-[11.5px] text-ink-secondary">{x.label}</span>
                   </div>
                   <div className="mono flex min-h-[104px] flex-col justify-center px-4 py-3.5 text-[13.5px] leading-relaxed text-ink-body">
@@ -1201,13 +1197,8 @@ const NigehbaanSystems = () => (
       </div>
     </Section>
 
-    <section id="next" aria-labelledby="next-title" className="relative scroll-mt-20 overflow-hidden border-t border-line py-16 lg:py-24">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_50%_100%,rgba(99,102,241,0.28),transparent_70%),radial-gradient(ellipse_40%_40%_at_50%_100%,rgba(34,211,238,0.16),transparent_70%)]"
-      />
-      <CircuitBackdrop variant="band" />
-      <div aria-hidden="true" className="noise pointer-events-none absolute inset-0" />
+    <section id="next" aria-labelledby="next-title" className="theme-deep relative scroll-mt-20 overflow-hidden py-16 lg:py-24">
+      <div aria-hidden="true" className="geo-pattern pointer-events-none absolute inset-0" />
       <div className="container relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 id="next-title" className="text-display pb-1 text-[36px] font-semibold leading-[1.04] tracking-[-0.045em] sm:text-[44px] lg:text-[52px]">

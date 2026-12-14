@@ -1,6 +1,6 @@
 import { ArrowUpRight, Info, Mail } from "lucide-react";
 import jbLogo from "@/assets/brand/jb-agile-lockup-transparent-warm.png";
-import logo from "@/assets/brand/nigehbaan-logo.png";
+import logo from "@/assets/brand/nigehbaan-mark.svg";
 
 const CONTACT_URL = "https://jb-agiledev.com/contact";
 const EMAIL = "info@jb-agiledev.com";
@@ -14,21 +14,17 @@ const sections = [
 ];
 
 const heading = "mb-4 text-[14px] font-semibold text-ink";
-const link = "text-[15px] text-ink-body transition-colors hover:text-white";
+const link = "text-[15px] text-ink-body transition-colors hover:text-ink";
 
 /** Site footer: brand, page links and contact, then a legal bar. `note` adds a page-specific disclaimer. */
 const Footer = ({ note }: { note?: string }) => {
   return (
-    <footer className="relative border-t border-line bg-[linear-gradient(180deg,#0e1117,#0a0c10)]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(57,135,229,0.6),rgba(34,211,238,0.5),transparent)]"
-      />
+    <footer className="theme-deep relative border-t border-line">
       <div className="container">
         <div className="grid gap-12 py-14 md:grid-cols-[1.4fr_1fr_1.1fr] lg:gap-16">
           <div className="max-w-sm">
             <a href="/" className="inline-flex items-center gap-2.5">
-              <img src={logo} alt="" width={30} height={30} className="h-[30px] w-[30px]" />
+              <img src={logo} alt="" width={30} height={30} className="h-[30px] w-[30px] rounded-lg bg-[#f3ecdf] p-[3px]" />
               <span className="text-[17px] font-semibold tracking-[-0.02em] text-ink">Nigehbaan Systems</span>
             </a>
             <p className="mt-4 text-[15px] leading-[1.65] text-ink-body">
@@ -36,10 +32,10 @@ const Footer = ({ note }: { note?: string }) => {
             </p>
             <a
               href="https://jb-agiledev.com"
-              className="group mt-7 inline-flex items-center gap-5 rounded-2xl border border-white/[0.14] bg-white/[0.04] px-5 py-4 transition-colors hover:border-white/[0.28] hover:bg-white/[0.06]"
+              className="group mt-7 inline-flex items-center gap-5 rounded-2xl border border-fg/[0.14] bg-fg/[0.04] px-5 py-4 transition-colors hover:border-fg/[0.28] hover:bg-fg/[0.06]"
             >
               <img src={jbLogo} alt="JB Agile" className="h-10 w-auto" />
-              <span className="border-l border-white/[0.16] pl-5 text-[14px] leading-snug text-ink-body">
+              <span className="border-l border-fg/[0.16] pl-5 text-[14px] leading-snug text-ink-body">
                 A JB Agile
                 <br />
                 product
@@ -85,10 +81,10 @@ const Footer = ({ note }: { note?: string }) => {
         <div className="flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[13.5px] text-ink-secondary">© {new Date().getFullYear()} JB Agile. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="https://jb-agiledev.com" className="text-[13.5px] text-ink-secondary transition-colors hover:text-white">
+            <a href="https://jb-agiledev.com" className="text-[13.5px] text-ink-secondary transition-colors hover:text-ink">
               jb-agiledev.com
             </a>
-            <a href="https://jb-agiledev.com/privacy-policy" className="text-[13.5px] text-ink-secondary transition-colors hover:text-white">
+            <a href="https://jb-agiledev.com/privacy-policy" className="text-[13.5px] text-ink-secondary transition-colors hover:text-ink">
               Privacy Policy
             </a>
           </div>
